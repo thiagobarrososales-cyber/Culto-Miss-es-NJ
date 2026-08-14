@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Uma noite para despertar uma geração para viver a missão de Deus. 22 de agosto, das 18h às 20h40.">
+  <title>Culto de Missões | Nova Jovens</title>
+  <style>
+:root {
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Courier New", monospace;
+  --ink: #000000;
+  --paper: #ffffff;
+  --paper-2: #f5f5f5;
+  --lime: #fb4506;
+  --orange: #fb4506;
+  --white: #ffffff;
+  --muted: #5d5d5d;
+  --line: rgba(0, 0, 0, 0.16);
+  --edm-blue: #0b2d63;
+  --edm-blue-light: #dce7ff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+.topline {
+  min-height: 34px;
+  padding: 8px clamp(18px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--lime);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.nav {
+  height: 78px;
+  padding: 0 clamp(18px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand small { color: var(--orange); font-size: inherit; }
+
+.brand-mark {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: -0.08em;
+}
+
+.nav-links { display: flex; align-items: center; gap: 30px; font-size: 12px; font-weight: 650; }
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-cta {
+  padding: 11px 15px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.nav-cta:hover { background: var(--orange); transform: translateY(-2px); }
+
+.hero {
+  min-height: calc(100svh - 112px);
+  padding: clamp(64px, 8vw, 112px) clamp(18px, 6vw, 88px) 30px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+  gap: 40px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(rgba(255,255,255,.5) .55px, transparent .55px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(to bottom, black, transparent 84%);
+}
+
+.hero::before {
+  content: "MISSÕES";
+  position: absolute;
+  left: -1vw;
+  bottom: -0.24em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.075);
+  font-size: clamp(120px, 23vw, 390px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.09em;
+  white-space: nowrap;
+}
+
+.hero-copy, .hero-visual, .hero-footer { position: relative; z-index: 2; }
+
+.eyebrow {
+  margin: 0 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.eyebrow span { width: 28px; height: 2px; background: var(--orange); }
+.eyebrow.light { color: rgba(255,255,255,.65); }
+
+.hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(64px, 8.6vw, 144px);
+  line-height: 0.81;
+  letter-spacing: -0.085em;
+  font-weight: 900;
+}
+.hero h1 strong { display: block; color: var(--lime); font-weight: inherit; }
+
+.hero-question {
+  margin: 38px 0 0;
+  color: rgba(255,255,255,.83);
+  font-size: clamp(19px, 2.1vw, 31px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.hero-actions, .response-actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.button {
+  min-height: 50px;
+  padding: 0 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+.button:hover { transform: translateY(-3px); }
+.button.primary { background: var(--orange); color: var(--white); }
+.button.primary:hover { background: var(--ink); color: var(--white); }
+.button.ghost { border: 1px solid rgba(255,255,255,.28); color: var(--white); }
+.button.ghost:hover { background: var(--white); color: var(--ink); }
+
+.hero-visual { min-height: 500px; display: grid; place-items: center; }
+
+.globe {
+  width: min(36vw, 520px);
+  aspect-ratio: 1;
+  position: relative;
+  border: 1px solid rgba(251,69,6,.58);
+  border-radius: 50%;
+  box-shadow: inset 0 0 80px rgba(255,255,255,.06), 0 0 80px rgba(251,69,6,.08);
+  background: radial-gradient(circle at 65% 28%, rgba(251,69,6,.28), transparent 13%), radial-gradient(circle at 34% 65%, rgba(255,255,255,.08), transparent 14%);
+}
+
+.globe::before, .globe::after, .globe-grid::before, .globe-grid::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+}
+.globe::before { inset: 0 24%; }
+.globe::after { inset: 0 39%; }
+.globe-grid::before { inset: 24% 0; }
+.globe-grid::after { inset: 39% 0; }
+
+.orbit {
+  position: absolute;
+  border: 1px dashed rgba(255,255,255,.14);
+  border-radius: 50%;
+  animation: spin 26s linear infinite;
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 20%;
+  right: 5%;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 18px var(--lime);
+}
+.orbit-one { width: min(43vw, 620px); aspect-ratio: 1; }
+.orbit-two { width: min(30vw, 440px); aspect-ratio: 1; animation-direction: reverse; animation-duration: 19s; }
+
+.marker {
+  padding: 6px 9px;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 999px;
+  background: rgba(0,0,0,.88);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.marker i { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+.marker-one { left: 6%; top: 51%; }
+.marker-two { right: 2%; top: 34%; }
+.marker-three { right: 17%; bottom: 15%; }
+
+.date-card {
+  width: 118px;
+  aspect-ratio: .78;
+  padding: 16px;
+  position: absolute;
+  right: 1%;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--lime);
+  color: var(--white);
+  transform: rotate(4deg);
+  box-shadow: 10px 12px 0 var(--white);
+}
+.date-card span { font-family: var(--font-geist-mono), monospace; font-size: 8px; font-weight: 750; letter-spacing: .1em; }
+.date-card strong { font-size: 55px; line-height: .8; letter-spacing: -.08em; }
+
+.hero-footer {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: rgba(255,255,255,.4);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  letter-spacing: .09em;
+}
+
+.section, .section-dark { padding: clamp(84px, 10vw, 150px) clamp(18px, 7vw, 105px); }
+.section-dark { background: var(--ink); color: var(--white); }
+
+.section-label {
+  margin-bottom: 35px;
+  color: var(--orange);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .14em;
+}
+
+.manifesto-grid, .section-heading, .music-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+  gap: clamp(45px, 8vw, 125px);
+  align-items: start;
+}
+
+.manifesto h2, .section-heading h2, .schedule-intro h2, .music-header h2 {
+  margin: 0;
+  font-size: clamp(42px, 5.5vw, 82px);
+  line-height: .96;
+  letter-spacing: -.065em;
+  font-weight: 850;
+}
+
+.manifesto h2 em, .section-heading h2 span, .schedule-intro h2 span, .music-header h2 span { color: var(--orange); font-style: normal; }
+
+.manifesto-copy .lead {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: clamp(21px, 2.3vw, 32px);
+  line-height: 1.22;
+  letter-spacing: -.04em;
+}
+
+.manifesto-copy p:last-child, .section-heading > p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+blockquote {
+  margin: clamp(80px, 11vw, 145px) 0 0;
+  padding: 35px 0 35px clamp(36px, 7vw, 100px);
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(28px, 4vw, 61px);
+  line-height: 1.12;
+  letter-spacing: -.055em;
+}
+blockquote > span { position: absolute; left: 0; top: 22px; color: var(--orange); font-size: 80px; line-height: 1; }
+blockquote strong { color: var(--orange); font-weight: 800; }
+
+.light-heading .section-label { color: var(--lime); }
+.light-heading h2 span { color: var(--lime); }
+.light-heading > p { color: rgba(255,255,255,.55); }
+.scope-list { margin-top: 65px; border-top: 1px solid rgba(255,255,255,.18); }
+
+.scope-row {
+  min-height: 126px;
+  display: grid;
+  grid-template-columns: 46px minmax(140px, .8fr) minmax(120px, .6fr) minmax(240px, 1.4fr) 35px;
+  gap: 24px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  transition: background 180ms ease, padding 180ms ease;
+}
+.scope-row:hover { padding: 0 18px; background: rgba(251,69,6,.1); }
+.scope-index, .scope-tag { color: rgba(255,255,255,.45); font-family: var(--font-geist-mono), monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.scope-row h3 { margin: 0; font-size: clamp(25px, 3.1vw, 48px); letter-spacing: -.05em; }
+.scope-row p { margin: 0; color: rgba(255,255,255,.58); font-size: 13px; line-height: 1.6; }
+.scope-arrow { color: var(--lime); font-size: 20px; }
+
+.section-heading { align-items: end; }
+.section-heading .section-label { margin-bottom: 22px; }
+
+.objective-grid { margin-top: 68px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.objective-card {
+  min-height: 285px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.18);
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+.objective-card:nth-child(1), .objective-card:nth-child(2) { grid-column: span 3; }
+.objective-card:nth-child(n+3) { grid-column: span 2; }
+.objective-card:hover { background: var(--ink); color: var(--white); transform: translateY(-7px); }
+.objective-card > span { color: var(--orange); font-family: var(--font-geist-mono), monospace; font-size: 10px; }
+.objective-card h3 { margin: auto 0 12px; font-size: clamp(27px, 3vw, 43px); line-height: 1; letter-spacing: -.05em; }
+.objective-card p { margin: 0; max-width: 420px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.objective-card:hover p { color: rgba(255,255,255,.62); }
+
+.schedule {
+  display: grid;
+  grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr);
+  gap: clamp(50px, 9vw, 140px);
+  background: var(--paper-2);
+}
+.schedule-intro { position: sticky; top: 130px; align-self: start; }
+.schedule-intro .section-label { margin-bottom: 22px; }
+.schedule-intro > p { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: 11px; line-height: 1.8; }
+
+.timeline { position: relative; }
+.timeline::before { content: ""; position: absolute; left: 102px; top: 34px; bottom: 34px; width: 1px; background: var(--line); }
+.timeline-item { min-height: 126px; display: grid; grid-template-columns: 70px 42px 1fr; gap: 12px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.timeline-item time { padding-top: 9px; color: var(--orange); font-family: var(--font-geist-mono), monospace; font-size: 11px; font-weight: 750; }
+.timeline-node { width: 42px; height: 42px; position: relative; z-index: 2; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper-2); }
+.timeline-node span { font-family: var(--font-geist-mono), monospace; font-size: 9px; }
+.timeline-item h3 { margin: 2px 0 8px; font-size: 22px; letter-spacing: -.035em; }
+.timeline-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.skit-lead {
+  margin: 70px 0 45px;
+  padding: 32px 0;
+  display: grid;
+  grid-template-columns: 1.4fr .6fr;
+  gap: 60px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+.skit-lead > p { margin: 0; font-size: clamp(18px, 2vw, 27px); line-height: 1.45; letter-spacing: -.025em; }
+.skit-lead > span { align-self: center; color: rgba(255,255,255,.5); font-family: var(--font-geist-mono), monospace; font-size: 9px; line-height: 1.8; text-align: right; text-transform: uppercase; }
+.skit-lead strong { color: var(--lime); font-size: 32px; letter-spacing: -.05em; }
+
+.accordion-list details { border-bottom: 1px solid rgba(255,255,255,.2); }
+.accordion-list summary {
+  min-height: 92px;
+  display: grid;
+  grid-template-columns: 50px 1fr 30px;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(19px, 2.3vw, 31px);
+  letter-spacing: -.035em;
+}
+.accordion-list summary::-webkit-details-marker { display: none; }
+.accordion-list summary span { color: var(--lime); font-family: var(--font-geist-mono), monospace; font-size: 9px; letter-spacing: .1em; }
+.accordion-list summary i { color: var(--orange); font-style: normal; font-size: 25px; transition: transform 180ms ease; }
+.accordion-list details[open] summary i { transform: rotate(45deg); }
+.accordion-list ul { margin: 0 0 34px 68px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 35px; list-style: none; }
+.accordion-list li { position: relative; padding-left: 18px; color: rgba(255,255,255,.62); font-size: 12px; line-height: 1.65; }
+.accordion-list li::before { content: "→"; position: absolute; left: 0; color: var(--orange); }
+
+.music-header { align-items: center; }
+.music-header .section-label { margin-bottom: 22px; }
+.music-suggestion-note { max-width: 760px; margin: 52px 0 0; padding-left: 18px; border-left: 3px solid var(--orange); color: var(--muted); font-size: 14px; line-height: 1.7; }
+.record {
+  width: min(270px, 28vw);
+  aspect-ratio: 1;
+  position: relative;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--paper) 0 9%, var(--orange) 9% 12%, transparent 12% 15%, var(--ink) 15% 100%);
+  box-shadow: 18px 18px 0 var(--lime);
+  animation: spin 20s linear infinite;
+}
+.record::before, .record::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; }
+.record::before { width: 48%; height: 48%; }
+.record::after { width: 76%; height: 76%; }
+.record span { position: relative; z-index: 1; color: var(--white); font-family: var(--font-geist-mono), monospace; font-size: 9px; }
+
+.tracklist { margin-top: 75px; border-top: 1px solid var(--line); }
+.track { min-height: 104px; display: grid; grid-template-columns: 45px minmax(0, 1fr) 150px 92px; gap: 18px; align-items: center; border-bottom: 1px solid var(--line); transition: padding 180ms ease, background 180ms ease; }
+.track:hover { padding: 0 16px; background: var(--white); }
+.track-number, .track-theme { color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+.track h3 { margin: 0 0 5px; font-size: clamp(19px, 2.2vw, 31px); letter-spacing: -.04em; }
+.track p { margin: 0; color: var(--muted); font-size: 12px; }
+.track-action { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; font-family: var(--font-geist-mono), monospace; font-size: 9px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.track-play { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--lime); font-size: 9px; font-style: normal; transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
+.track:hover .track-play { background: var(--orange); color: var(--white); transform: translate(2px, -2px); }
+
+.response {
+  min-height: 82svh;
+  padding: clamp(90px, 11vw, 160px) clamp(18px, 8vw, 120px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--orange);
+  color: var(--white);
+}
+.response::after {
+  content: "VÁ";
+  position: absolute;
+  right: -2vw;
+  bottom: -.28em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.25);
+  font-size: clamp(230px, 38vw, 620px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.1em;
+}
+.response > * { position: relative; z-index: 2; }
+.response h2 { margin: 0; font-size: clamp(63px, 10vw, 155px); line-height: .82; letter-spacing: -.085em; font-weight: 900; }
+.response h2 strong { color: var(--ink); }
+.response > p:not(.eyebrow) { margin: 35px 0 0; font-size: clamp(18px, 2.1vw, 28px); letter-spacing: -.03em; }
+.response .eyebrow span { background: var(--ink); }
+.response-actions .button.primary { background: var(--ink); }
+.response-actions .button.primary:hover { background: var(--white); color: var(--ink); }
+.edm-link {
+  min-width: min(100%, 325px);
+  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 18px;
+  border-radius: 14px;
+  background: var(--edm-blue);
+  color: var(--white);
+  box-shadow: 0 12px 30px rgba(11,45,99,.24);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.edm-link:hover { background: #123b7a; transform: translateY(-3px); }
+.edm-link > span { color: var(--edm-blue-light); font-family: var(--font-geist-mono), monospace; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.edm-link strong { grid-column: 1; font-size: 17px; letter-spacing: -.025em; }
+.edm-link em { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--edm-blue-light); font-family: var(--font-geist-mono), monospace; font-size: 8px; font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
+
+footer {
+  padding: 35px clamp(18px, 5vw, 75px);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1.2fr 40px;
+  gap: 25px;
+  align-items: center;
+  background: var(--ink);
+  color: rgba(255,255,255,.52);
+}
+footer p { margin: 0; font-family: var(--font-geist-mono), monospace; font-size: 8px; line-height: 1.6; letter-spacing: .04em; }
+.footer-brand { color: var(--white); }
+footer > a:last-child { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; color: var(--lime); }
+
+/* Proposta completa */
+.proposal-page { min-height: 100svh; background: var(--white); }
+.proposal-topline { background: var(--orange); color: var(--ink); }
+.proposal-nav { position: relative; top: auto; }
+.proposal-nav .nav-links { margin-left: auto; }
+.proposal-nav .nav-cta { background: var(--orange); }
+.proposal-nav .nav-cta:hover { background: var(--ink); }
+
+.proposal-hero {
+  min-height: 610px;
+  padding: clamp(72px, 9vw, 132px) clamp(18px, 7vw, 105px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .55fr);
+  gap: clamp(48px, 8vw, 120px);
+  align-items: end;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.proposal-hero::after {
+  content: "PDF";
+  position: absolute;
+  right: -0.04em;
+  top: -.14em;
+  z-index: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(251,69,6,.18);
+  font-size: clamp(240px, 35vw, 560px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.1em;
+}
+.proposal-hero-copy, .proposal-facts { position: relative; z-index: 1; }
+.proposal-hero h1 {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(62px, 8.4vw, 132px);
+  line-height: .82;
+  letter-spacing: -.085em;
+  font-weight: 900;
+}
+.proposal-hero h1 span { display: block; color: var(--orange); }
+.proposal-intro { max-width: 720px; margin: 34px 0 0; color: var(--muted); font-size: clamp(17px, 1.8vw, 24px); line-height: 1.45; letter-spacing: -.025em; }
+.proposal-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.proposal-actions .button.secondary { border: 1px solid var(--line); background: var(--white); }
+.proposal-actions .button.secondary:hover { background: var(--ink); color: var(--white); }
+
+.proposal-facts { border-top: 4px solid var(--orange); }
+.proposal-fact { padding: 21px 0; display: grid; grid-template-columns: 32px 1fr; gap: 14px; border-bottom: 1px solid var(--line); }
+.proposal-fact > span { color: var(--orange); font-family: var(--font-geist-mono), monospace; font-size: 9px; font-weight: 750; }
+.proposal-fact small { display: block; margin-bottom: 5px; color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+.proposal-fact strong { font-size: 15px; }
+
+.document-section { padding: clamp(76px, 9vw, 130px) clamp(18px, 7vw, 105px); background: var(--ink); color: var(--white); }
+.document-heading { margin-bottom: 45px; display: flex; justify-content: space-between; gap: 30px; align-items: end; }
+.document-heading .section-label { margin-bottom: 18px; }
+.document-heading h2 { max-width: 780px; margin: 0; font-size: clamp(40px, 5.5vw, 78px); line-height: .94; letter-spacing: -.06em; }
+.document-heading p { max-width: 360px; margin: 0; color: rgba(255,255,255,.58); font-size: 13px; line-height: 1.7; }
+.pdf-frame-shell { padding: clamp(8px, 1.3vw, 18px); border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); }
+.pdf-frame { width: 100%; height: min(82svh, 980px); display: block; border: 0; background: var(--white); }
+.pdf-fallback { padding: 40px; color: var(--ink); background: var(--white); }
+.pdf-fallback a { color: var(--orange); text-decoration: underline; }
+
+.download-panel { padding: clamp(70px, 8vw, 110px) clamp(18px, 7vw, 105px); display: grid; grid-template-columns: 1fr auto; gap: 45px; align-items: center; background: var(--orange); }
+.download-panel h2 { max-width: 840px; margin: 0; font-size: clamp(42px, 6vw, 86px); line-height: .9; letter-spacing: -.065em; }
+.download-panel p { max-width: 650px; margin: 22px 0 0; color: rgba(0,0,0,.7); font-size: 15px; line-height: 1.65; }
+.download-panel .button { min-width: 210px; background: var(--ink); color: var(--white); }
+.download-panel .button:hover { background: var(--white); color: var(--ink); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 430px; }
+  .globe { width: min(74vw, 480px); }
+  .orbit-one { width: min(84vw, 580px); }
+  .orbit-two { width: min(60vw, 420px); }
+  .manifesto-grid, .section-heading, .music-header { grid-template-columns: 1fr; gap: 42px; }
+  .section-heading > p { max-width: 580px; }
+  .objective-grid { grid-template-columns: repeat(2, 1fr); }
+  .objective-card:nth-child(n) { grid-column: span 1; }
+  .objective-card:last-child { grid-column: 1 / -1; }
+  .schedule { grid-template-columns: 1fr; }
+  .schedule-intro { position: static; }
+  .record { justify-self: start; width: 220px; }
+  footer { grid-template-columns: 1fr 1fr; }
+  .proposal-hero { grid-template-columns: 1fr; align-items: start; }
+  .proposal-facts { max-width: 620px; }
+  .document-heading { align-items: start; flex-direction: column; }
+  .download-panel { grid-template-columns: 1fr; }
+  .download-panel .button { justify-self: start; }
+}
+
+@media (max-width: 680px) {
+  .topline span:nth-child(2) { display: none; }
+  .topline { font-size: 8px; }
+  .nav { height: 66px; }
+  .brand { font-size: 11px; }
+  .nav-cta { display: none; }
+  .hero { min-height: auto; padding-top: 70px; }
+  .hero h1 { font-size: clamp(58px, 20vw, 94px); }
+  .hero-visual { min-height: 355px; }
+  .date-card { width: 92px; }
+  .date-card strong { font-size: 42px; }
+  .hero-footer { flex-direction: column; gap: 8px; }
+  .manifesto-grid { gap: 30px; }
+  blockquote { padding-left: 34px; }
+  blockquote > span { font-size: 50px; }
+  .scope-row { padding: 24px 0; grid-template-columns: 34px 1fr 25px; gap: 10px; }
+  .scope-row:hover { padding: 24px 8px; }
+  .scope-tag { grid-column: 2; }
+  .scope-row p { grid-column: 2 / 4; }
+  .scope-arrow { grid-column: 3; grid-row: 1; }
+  .objective-grid { grid-template-columns: 1fr; }
+  .objective-card:nth-child(n) { grid-column: 1; min-height: 240px; }
+  .timeline::before { left: 71px; }
+  .timeline-item { grid-template-columns: 50px 30px 1fr; }
+  .timeline-node { width: 30px; height: 30px; }
+  .skit-lead { grid-template-columns: 1fr; gap: 24px; }
+  .skit-lead > span { text-align: left; }
+  .accordion-list summary { grid-template-columns: 35px 1fr 22px; }
+  .accordion-list ul { margin-left: 0; grid-template-columns: 1fr; }
+  .record { width: 170px; }
+  .track { grid-template-columns: 32px 1fr 48px; }
+  .track-theme { display: none; }
+  .track-action > span { display: none; }
+  .response { min-height: 70svh; }
+  .response h2 { font-size: clamp(56px, 18vw, 95px); }
+  .response-actions > span { width: 100%; margin-left: 0; }
+  footer { position: relative; grid-template-columns: 1fr; }
+  footer > a:last-child { position: absolute; right: 18px; top: 34px; }
+  .proposal-nav .nav-cta { display: inline-flex; padding: 10px 13px; }
+  .proposal-nav .nav-cta span { display: none; }
+  .proposal-hero { min-height: auto; padding-top: 68px; }
+  .proposal-hero h1 { font-size: clamp(58px, 18vw, 88px); }
+  .proposal-hero::after { top: .12em; font-size: 55vw; }
+  .document-heading p { max-width: none; }
+  .pdf-frame { height: 72svh; }
+  .download-panel .button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+  </style>
+</head>
+<body>
+<main><div class="topline"><span>22 AGO 2026</span><span>18H — 20H40</span><span>NOVA IGREJA BATISTA DE CURITIBA</span></div><nav class="nav" aria-label="Navegação principal"><a class="brand" href="#inicio" aria-label="Culto de Missões — início"><span class="brand-mark">NJ</span><span>NOVA JOVENS <small>/ MISSÕES</small></span></a><div class="nav-links"><a href="#proposito">Propósito</a><a href="#programacao">Programação</a><a href="#esquete">Esquete</a><a href="#musicas">Músicas</a><a href="https://culto-missoes-nova-jovens.thiago-sle.chatgpt.site/proposta">Proposta completa</a></div><a class="nav-cta" href="#resposta">Minha resposta <span>↗</span></a></nav><section class="hero" id="inicio"><div class="hero-noise" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow light"><span></span> Uma noite para despertar uma geração</p><h1>VOCÊ FOI<strong>ALCANÇADO.</strong></h1><p class="hero-question">Agora, quem será alcançado<br/>através de você?</p><div class="hero-actions"><a class="button primary" href="#proposito">Conheça a missão <span>↓</span></a><a class="button ghost" href="https://culto-missoes-nova-jovens.thiago-sle.chatgpt.site/proposta">Ler proposta completa</a></div></div><div class="hero-visual" aria-label="Representação visual do alcance missionário"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe"><div class="globe-grid"></div><span class="marker marker-one"><i></i> Curitiba</span><span class="marker marker-two"><i></i> Brasil</span><span class="marker marker-three"><i></i> Nações</span></div><div class="date-card"><span>SÁBADO</span><strong>22</strong><span>AGOSTO • 18H</span></div></div><div class="hero-footer"><span>REALIZAÇÃO: NOVA JOVENS</span><span>PARCERIA: PROJETO VIDA + EDM</span></div></section><section class="manifesto section" id="proposito"><div class="section-label">01 — O CHAMADO</div><div class="manifesto-grid"><h2>A VIDA CRISTÃ NÃO FOI FEITA APENAS PARA <em>RECEBER.</em></h2><div class="manifesto-copy"><p class="lead">Todo conhecimento recebido precisa gerar uma resposta: viver a missão de Deus.</p><p>Em uma geração que busca experiências, conferências e crescimento espiritual, esta noite faz uma pergunta necessária: estamos apenas sendo alimentados ou estamos dispostos a alimentar outras pessoas com o Evangelho?</p></div></div><blockquote><span>“</span>Eu não fui chamado apenas para conhecer Jesus.<br/><strong>Fui chamado para torná-lo conhecido.</strong></blockquote></section><section class="scope section-dark"><div class="section-heading light-heading"><div><div class="section-label">02 — O CAMPO</div><h2>COMEÇA PERTO.<br/><span>NÃO TERMINA PERTO.</span></h2></div><p>Missões não cabem em uma única distância. O chamado atravessa ambientes, cidades, estados, o país e as nações.</p></div><div class="scope-list"><article class="scope-row"><span class="scope-index">0<!-- -->1</span><h3>Local</h3><span class="scope-tag">Começa perto</span><p>A responsabilidade missionária alcança os ambientes e as pessoas ao nosso redor.</p><span class="scope-arrow">↗</span></article><article class="scope-row"><span class="scope-index">0<!-- -->2</span><h3>Urbana</h3><span class="scope-tag">Entra na cidade</span><p>Evangelismo intencional em ruas, centros, bairros e contextos de vulnerabilidade.</p><span class="scope-arrow">↗</span></article><article class="scope-row"><span class="scope-index">0<!-- -->3</span><h3>Estadual</h3><span class="scope-tag">Atravessa regiões</span><p>Projetos que servem cidades, comunidades e realidades diferentes dentro do estado.</p><span class="scope-arrow">↗</span></article><article class="scope-row"><span class="scope-index">0<!-- -->4</span><h3>Nacional</h3><span class="scope-tag">Cruza fronteiras internas</span><p>Equipes preparadas para cooperar com igrejas e campos em todo o país.</p><span class="scope-arrow">↗</span></article><article class="scope-row"><span class="scope-index">0<!-- -->5</span><h3>Transcultural</h3><span class="scope-tag">Vai às nações</span><p>Disposição para aprender, servir e anunciar Jesus entre outros povos e culturas.</p><span class="scope-arrow">↗</span></article></div></section><section class="objectives section"><div class="section-heading"><div><div class="section-label">03 — POR QUE ESSA NOITE EXISTE</div><h2>CINCO MOVIMENTOS.<br/><span>UMA RESPOSTA.</span></h2></div><p>Mais do que inspirar um momento, queremos conduzir jovens a um compromisso que continue depois do culto.</p></div><div class="objective-grid"><article class="objective-card"><span>01</span><h3>Comunhão</h3><p>Criar um ambiente de relacionamento e conexão entre os jovens, fortalecendo vínculos e unidade.</p></article><article class="objective-card"><span>02</span><h3>Ensino</h3><p>Apresentar uma visão bíblica sobre missões, evangelismo e o papel do jovem no Reino de Deus.</p></article><article class="objective-card"><span>03</span><h3>Despertamento</h3><p>Levar os jovens a entenderem que Deus pode usar suas vidas para alcançar pessoas e povos.</p></article><article class="objective-card"><span>04</span><h3>Decisão</h3><p>Conduzir cada participante a uma resposta prática de entrega, compromisso e envolvimento.</p></article><article class="objective-card"><span>05</span><h3>Continuidade</h3><p>Apresentar a EDM como um caminho de aprofundamento, preparo e crescimento missionário.</p></article></div></section><section class="schedule section" id="programacao"><div class="schedule-intro"><div class="section-label">04 — PROGRAMAÇÃO</div><h2>UMA NOITE.<br/><span>UM CHAMADO.</span></h2><p>Sábado, 22 de agosto<br/>Das 18h às 20h40</p></div><div class="timeline"><article class="timeline-item"><time>18h00</time><div class="timeline-node"><span>1</span></div><div><h3>Lanche geral e comunhão</h3><p>Integração, relacionamento e conexão entre os jovens.</p></div></article><article class="timeline-item"><time>18h30</time><div class="timeline-node"><span>2</span></div><div><h3>Dois louvores</h3><p>Canções sobre missão, entrega, chamado, evangelismo e propósito.</p></div></article><article class="timeline-item"><time>18h50</time><div class="timeline-node"><span>3</span></div><div><h3>Esquete</h3><p>Uma apresentação para confrontar o comodismo e ampliar a visão missionária.</p></div></article><article class="timeline-item"><time>19h05</time><div class="timeline-node"><span>4</span></div><div><h3>Dois louvores</h3><p>Adoração e preparação para a mensagem.</p></div></article><article class="timeline-item"><time>19h25</time><div class="timeline-node"><span>5</span></div><div><h3>Palavra | Parte 1</h3><p>Pastor Jonathan — o chamado de uma geração para viver a missão de Deus.</p></div></article><article class="timeline-item"><time>19h55</time><div class="timeline-node"><span>6</span></div><div><h3>Testemunhos 1 e 2</h3><p>Jovens da EDM compartilham como o campo transformou sua visão de vida e propósito.</p></div></article><article class="timeline-item"><time>20h10</time><div class="timeline-node"><span>7</span></div><div><h3>Palavra | Parte 2</h3><p>Aplicação prática e uma pergunta pessoal: qual será a minha resposta?</p></div></article><article class="timeline-item"><time>20h25</time><div class="timeline-node"><span>8</span></div><div><h3>Testemunhos 3 e 4</h3><p>Histórias de pessoas comuns que decidiram obedecer.</p></div></article><article class="timeline-item"><time>20h35</time><div class="timeline-node"><span>9</span></div><div><h3>Convite | EDM 2027</h3><p>Um caminho de preparo para continuar a jornada missionária.</p></div></article><article class="timeline-item"><time>20h40</time><div class="timeline-node"><span>10</span></div><div><h3>Encerramento</h3><p>Uma geração enviada para viver e anunciar o Evangelho.</p></div></article></div></section><section class="skit section-dark" id="esquete"><div class="section-heading light-heading"><div><div class="section-label">05 — SUGESTÕES PARA A ESQUETE</div><h2>UMA DIREÇÃO SUGERIDA<br/><span>PARA CONDUZIR À RESPOSTA.</span></h2></div><p>As orientações abaixo são sugestões criativas para direcionar o desenvolvimento da esquete.</p></div><div class="skit-lead"><p>Sugerimos que a esquete desperte uma compreensão ampla, bíblica e prática da missão de Deus. A proposta não é reduzir missões a uma atitude pontual, mas mostrar disposição para sair, servir, evangelizar, atravessar barreiras e, quando Deus chamar, ir às cidades, aos estados e às nações.</p><span>Formato sugerido<br/><strong>8—12 MIN</strong></span></div><div class="accordion-list"><details open=""><summary><span>01</span> O que sugerimos que apresente <i>+</i></summary><ul><li>A urgência de anunciar o Evangelho às pessoas que ainda não conhecem Jesus.</li><li>A responsabilidade missionária de todo cristão, ainda que nem todos exerçam a missão da mesma maneira.</li><li>O conflito entre comodidade e obediência: receber de Deus precisa gerar serviço, evangelização e entrega.</li><li>A diferença entre admirar missões e realmente envolver-se com elas.</li><li>A disposição para sair da zona de conforto e participar de ações evangelísticas intencionais.</li><li>Uma visão ampla do campo: missões locais, urbanas, estaduais, nacionais e transculturais.</li><li>O entendimento de que o campo missionário começa perto, mas não termina perto.</li><li>A necessidade de preparo bíblico, espiritual, emocional e prático.</li><li>A participação em viagens, projetos, treinamentos, ações evangelísticas e fortalecimento de igrejas.</li><li>As diferentes formas de participação: ir, enviar, contribuir, interceder, preparar e sustentar.</li><li>O valor da renúncia, da disponibilidade e da obediência ao chamado de Deus.</li><li>A realidade de pessoas e povos com pouco ou nenhum acesso ao Evangelho.</li><li>Uma conclusão que conduza o jovem a perguntar: qual é a minha resposta à missão de Deus?</li></ul></details><details><summary><span>02</span> Como sugerimos que seja <i>+</i></summary><ul><li>Ter uma narrativa clara, com início, conflito, transformação e conclusão.</li><li>Apresentar personagens com dilemas reais, evitando discursos artificiais.</li><li>Confrontar o comodismo sem produzir condenação vazia.</li><li>Gerar urgência, mas também esperança e possibilidade de resposta.</li><li>Mostrar que Deus utiliza pessoas comuns, desde que estejam disponíveis.</li><li>Terminar com uma frase, pergunta ou imagem forte, preparando o ambiente para a mensagem.</li><li>Ter entre 8 e 12 minutos, com uma apresentação objetiva e impactante.</li></ul></details><details><summary><span>03</span> O que não sugerimos <i>+</i></summary><ul><li>Reduzir missões apenas ao bom comportamento cristão no trabalho, na escola ou na faculdade.</li><li>Transmitir a ideia de que missões são somente convidar alguém para frequentar a igreja.</li><li>Resumir o chamado missionário à entrega de panfletos ou a uma ação evangelística isolada.</li><li>Limitar o campo exclusivamente à comunidade ou ao bairro onde a pessoa vive.</li><li>Criar uma falsa oposição entre missões perto e missões longe.</li><li>Dizer que não é necessário sair, preparar-se ou participar de projetos porque todo lugar já é um campo.</li><li>Retirar a urgência da evangelização ou a responsabilidade do cristão diante das pessoas sem Cristo.</li><li>Apresentar missões apenas como viagem emocionante, aventura ou desenvolvimento pessoal.</li><li>Romantizar o sofrimento, a pobreza ou os desafios enfrentados por outros povos.</li><li>Representar culturas, cidades ou nações de forma estereotipada, inferiorizada ou desrespeitosa.</li><li>Colocar o missionário como herói salvador. Deus é o protagonista; o missionário é servo e instrumento.</li><li>Utilizar culpa excessiva, medo ou manipulação emocional para obrigar uma resposta.</li><li>Fazer uma esquete excessivamente cômica, sem conflito, profundidade ou direção prática.</li><li>Transformar a apresentação em propaganda direta da EDM; ela deve aparecer como caminho de preparo.</li><li>Terminar apenas com emoção, sem apresentar uma possibilidade concreta de resposta.</li></ul></details></div></section><section class="music section" id="musicas"><div class="music-header"><div><div class="section-label">06 — SUGESTÕES DE REPERTÓRIO</div><h2>CANÇÕES SUGERIDAS PARA<br/><span>UMA GERAÇÃO ENVIADA.</span></h2></div><div class="record" aria-hidden="true"><span>NJ</span></div></div><p class="music-suggestion-note">As músicas abaixo são sugestões para a equipe de louvor e podem ser avaliadas e adaptadas conforme a condução da noite.</p><div class="tracklist"><a class="track" href="https://www.youtube.com/watch?v=IsoWonOE7hk" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Tudo é Teu / Nova Criatura / Rede ao Mar, de Morada, no YouTube"><span class="track-number">01</span><div><h3>Tudo é Teu / Nova Criatura / Rede ao Mar</h3><p>Morada</p></div><span class="track-theme">Sequência sugerida</span><span class="track-action" aria-hidden="true"><span>Ouvir</span><i class="track-play">▶</i></span></a><a class="track" href="https://www.youtube.com/watch?v=fO6sCei46m8" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Até Que Ele Venha, de Missões Mundiais, no YouTube"><span class="track-number">02</span><div><h3>Até Que Ele Venha</h3><p>Missões Mundiais</p></div><span class="track-theme">Chamado</span><span class="track-action" aria-hidden="true"><span>Ouvir</span><i class="track-play">▶</i></span></a><a class="track" href="https://www.youtube.com/watch?v=glUPR_qoRVY" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Eu Estou Aqui, de Banda Resgate, no YouTube"><span class="track-number">03</span><div><h3>Eu Estou Aqui</h3><p>Banda Resgate</p></div><span class="track-theme">Disponibilidade</span><span class="track-action" aria-hidden="true"><span>Ouvir</span><i class="track-play">▶</i></span></a><a class="track" href="https://www.youtube.com/watch?v=kPb-QRDnuuQ" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Teu Povo, de Novo Canto, no YouTube"><span class="track-number">04</span><div><h3>Teu Povo</h3><p>Novo Canto</p></div><span class="track-theme">Identidade</span><span class="track-action" aria-hidden="true"><span>Ouvir</span><i class="track-play">▶</i></span></a><a class="track" href="https://www.youtube.com/watch?v=ye9caqETC0A" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Clamo a Ti, de Paulo César Baruk, no YouTube"><span class="track-number">05</span><div><h3>Clamo a Ti</h3><p>Paulo César Baruk</p></div><span class="track-theme">Clamor</span><span class="track-action" aria-hidden="true"><span>Ouvir</span><i class="track-play">▶</i></span></a></div></section><section class="response" id="resposta"><p class="eyebrow light"><span></span> A pergunta permanece</p><h2>QUAL SERÁ A SUA<br/><strong>RESPOSTA?</strong></h2><p>Ir. Enviar. Contribuir. Interceder. Preparar. Sustentar.</p><div class="response-actions"><a class="button primary" href="#programacao">Participar desta noite <span>↗</span></a><a class="edm-link" href="https://edmprojetovida.com/" target="_blank" rel="noopener noreferrer" aria-label="Conhecer a Escola de Missões EDM 2027"><span>EDM 2027</span><strong>Prepare-se para ir.</strong><em>Acessar o site ↗</em></a></div></section><footer><div class="brand footer-brand"><span class="brand-mark">NJ</span><span>NOVA JOVENS <small>/ MISSÕES</small></span></div><p>Realização: Ministério Nova Jovens | Nova Igreja Batista de Curitiba</p><p>Parceria: Projeto Vida | Escola de Missões (EDM)</p><a href="#inicio" aria-label="Voltar ao início">↑</a></footer></main>
+</body>
+</html>
